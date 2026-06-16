@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>CareAdmin - Hospital Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b9c7e4",
+                        "on-surface": "#111c2c",
+                        "surface": "#f9f9ff",
+                        "tertiary-container": "#191c1d",
+                        "secondary": "#775a19",
+                        "on-secondary-container": "#785a1a",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-secondary-fixed": "#261900",
+                        "surface-container-highest": "#d8e3fa",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "tertiary": "#000000",
+                        "outline": "#75777e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#828485",
+                        "surface-container-high": "#dee8ff",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "primary": "#000000",
+                        "inverse-primary": "#b9c7e4",
+                        "surface-tint": "#515f78",
+                        "inverse-surface": "#263142",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#fed488",
+                        "secondary-fixed-dim": "#e9c176",
+                        "on-surface-variant": "#44474d",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "surface-dim": "#cfdaf1",
+                        "on-primary-fixed-variant": "#39475f",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "on-background": "#111c2c",
+                        "secondary-fixed": "#ffdea5",
+                        "primary-container": "#0d1c32",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c5c6cd",
+                        "on-primary-container": "#76849f",
+                        "surface-container": "#e7eeff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-variant": "#d8e3fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Noto Serif"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-lg": ["Noto Serif"],
+                        "label-sm": ["Manrope"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
+    </style>
+</head>
+<body class="flex min-h-screen font-body-md antialiased">
+    <!-- SideNavBar -->
+    <nav class="hidden lg:flex bg-slate-900 text-white shadow-2xl fixed left-0 top-0 h-screen flex-col py-6 w-64 border-r border-slate-800 z-50">
+        <div class="px-6 mb-10">
+            <h1 class="text-xl font-bold tracking-widest uppercase">CareAdmin</h1>
+            <p class="text-slate-400 text-[10px] mt-1 tracking-[0.2em] uppercase">Hospital Management</p>
+        </div>
+        
+        <ul class="flex-1 px-4 space-y-1.5" id="nav-menu">
+            <li>
+                <a class="nav-link bg-primary text-on-primary rounded-lg px-4 py-3 flex items-center gap-3 transition-all cursor-pointer active" data-target="dashboard-view">
+                    <span class="material-symbols-outlined text-[20px]">dashboard</span>
+                    <span class="font-label-sm">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg px-4 py-3 flex items-center gap-3 transition-all cursor-pointer" data-target="guests-view">
+                    <span class="material-symbols-outlined text-[20px]">group</span>
+                    <span class="font-label-sm">Patients</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg px-4 py-3 flex items-center gap-3 transition-all cursor-pointer" data-target="hotels-view">
+                    <span class="material-symbols-outlined text-[20px]">apartment</span>
+                    <span class="font-label-sm">Departments</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg px-4 py-3 flex items-center gap-3 transition-all cursor-pointer" data-target="rooms-view">
+                    <span class="material-symbols-outlined text-[20px]">meeting_room</span>
+                    <span class="font-label-sm">Wards & Rooms</span>
+                </a>
+            </li>
+            <li>
+                <a class="nav-link text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg px-4 py-3 flex items-center gap-3 transition-all cursor-pointer" data-target="reservations-view">
+                    <span class="material-symbols-outlined text-[20px]">calendar_month</span>
+                    <span class="font-label-sm">Appointments</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="mt-auto px-6 py-6 border-t border-slate-800 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-slate-900">A</div>
+            <div class="flex-grow overflow-hidden text-sm">
+                <div class="font-semibold text-white truncate">Admin User</div>
+                <div class="text-slate-400 text-xs">Manager</div>
+            </div>
+            <button class="text-slate-400 hover:text-white transition-colors" id="logout-btn">
+                <span class="material-symbols-outlined text-[20px]">logout</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 lg:ml-64 bg-surface min-h-screen">
+        <div class="p-8 max-w-container-max mx-auto space-y-10">
+            <!-- Header -->
+            <header class="flex justify-between items-center border-b border-outline-variant/30 pb-6">
+                <h2 class="font-display-xl text-headline-lg text-on-surface" id="page-title">Dashboard Overview</h2>
+                <div class="flex gap-3">
+                    <button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+                        <span class="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-all">
+                        <span class="material-symbols-outlined">settings</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active space-y-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-surface p-6 rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">apartment</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-on-surface" id="stat-hotels">-</span>
+                            <span class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Total Departments</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface p-6 rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">meeting_room</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-on-surface" id="stat-rooms">-</span>
+                            <span class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Active Doctors</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface p-6 rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-blue-500/10 text-blue-600 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">group</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-on-surface" id="stat-guests">-</span>
+                            <span class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Total Patients</span>
+                        </div>
+                    </div>
+                    <div class="bg-surface p-6 rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-green-500/10 text-green-600 rounded-lg flex items-center justify-center">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl font-bold text-on-surface" id="stat-reservations">-</span>
+                            <span class="text-xs text-on-surface-variant uppercase tracking-wider font-semibold">Appointments</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-outline-variant/30 bg-surface-bright flex justify-between items-center">
+                        <h3 class="font-headline-md text-on-surface text-lg">Recent Appointments</h3>
+                        <button class="text-primary font-label-sm text-xs uppercase tracking-widest hover:underline cursor-pointer" data-target="reservations-view">View All</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left" id="recent-reservations-table">
+                            <thead>
+                                <tr class="bg-surface-container-low border-b border-outline-variant/30">
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">ID</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Patient</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Department</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Date</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/30">
+                                <!-- JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section views -->
+            <section id="guests-view" class="view-section space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-headline-md text-on-surface">Patient Directory</h3>
+                    <button class="bg-primary text-on-primary font-label-sm text-xs px-6 py-2.5 rounded-lg uppercase tracking-widest shadow-sm hover:opacity-90 transition-all" id="add-guest-btn">+ Add Patient</button>
+                </div>
+                <div class="bg-surface rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 overflow-hidden">
+                    <table class="w-full text-left" id="guests-table">
+                        <thead class="bg-surface-container-low border-b border-outline-variant/30">
+                            <tr>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">ID</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Name</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Email</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Phone</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/30"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="hotels-view" class="view-section space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-headline-md text-on-surface">Departments</h3>
+                    <button class="bg-primary text-on-primary font-label-sm text-xs px-6 py-2.5 rounded-lg uppercase tracking-widest shadow-sm hover:opacity-90 transition-all" id="add-hotel-btn">+ Add Department</button>
+                </div>
+                <div class="bg-surface rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 overflow-hidden">
+                    <table class="w-full text-left" id="hotels-table">
+                        <thead class="bg-surface-container-low border-b border-outline-variant/30">
+                            <tr>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">ID</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Name</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Address</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/30"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="rooms-view" class="view-section space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-headline-md text-on-surface">Ward Inventory</h3>
+                    <button class="bg-primary text-on-primary font-label-sm text-xs px-6 py-2.5 rounded-lg uppercase tracking-widest shadow-sm hover:opacity-90 transition-all" id="add-room-btn">+ Add Ward Room</button>
+                </div>
+                <div class="bg-surface rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 overflow-hidden">
+                    <table class="w-full text-left" id="rooms-table">
+                        <thead class="bg-surface-container-low border-b border-outline-variant/30">
+                            <tr>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">ID</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Ward</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Room No</th>
+                                <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Type</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-outline-variant/30"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="reservations-view" class="view-section space-y-6">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-headline-md text-on-surface">Appointments</h3>
+                    <button class="bg-primary text-on-primary font-label-sm text-xs px-6 py-2.5 rounded-lg uppercase tracking-widest shadow-sm hover:opacity-90 transition-all" id="add-reservation-btn">+ New Appointment</button>
+                </div>
+                <div class="bg-surface rounded-xl shadow-[0_4px_20px_rgba(10,25,47,0.04)] border border-outline-variant/30 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left" id="reservations-table">
+                            <thead class="bg-surface-container-low border-b border-outline-variant/30">
+                                <tr>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">ID</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Patient</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Department</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Doctor</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Reason</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Date</th>
+                                    <th class="py-4 px-6 font-label-sm text-on-surface-variant uppercase tracking-widest text-[10px]">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-outline-variant/30"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modals -->
+    <div class="fixed inset-0 z-[100] hidden items-center justify-center p-4" id="modal-overlay">
+        <div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm"></div>
+        
+        <!-- Guest Modal -->
+        <div class="relative w-full max-w-md bg-surface rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden hidden" id="guest-modal">
+            <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+                <h3 class="font-headline-md text-on-surface">Add New Patient</h3>
+                <button class="p-1 hover:bg-surface-container-high rounded" data-modal="guest-modal">✕</button>
+            </div>
+            <form id="guest-form" class="p-6 space-y-4">
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Full Name</label>
+                    <input type="text" name="name" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Email</label>
+                    <input type="email" name="email" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Phone</label>
+                    <input type="text" name="phone" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary font-label-sm py-3 rounded-lg uppercase tracking-widest mt-4">Save Patient</button>
+            </form>
+        </div>
+
+        <!-- Hotel Modal -->
+        <div class="relative w-full max-w-md bg-surface rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden hidden" id="hotel-modal">
+            <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+                <h3 class="font-headline-md text-on-surface">Add New Department</h3>
+                <button class="p-1 hover:bg-surface-container-high rounded" data-modal="hotel-modal">✕</button>
+            </div>
+            <form id="hotel-form" class="p-6 space-y-4">
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Department Name</label>
+                    <input type="text" name="name" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Address</label>
+                    <input type="text" name="address" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary font-label-sm py-3 rounded-lg uppercase tracking-widest mt-4">Save Department</button>
+            </form>
+        </div>
+
+        <!-- Room Modal -->
+        <div class="relative w-full max-w-md bg-surface rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden hidden" id="room-modal">
+            <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+                <h3 class="font-headline-md text-on-surface">Add Ward Room</h3>
+                <button class="p-1 hover:bg-surface-container-high rounded" data-modal="room-modal">✕</button>
+            </div>
+            <form id="room-form" class="p-6 space-y-4">
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Select Ward</label>
+                    <select name="hotelID" id="room-hotel-select" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all"></select>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Room Number</label>
+                    <input type="text" name="floorNumber" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Room Type / Rate</label>
+                    <input type="text" name="price" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary font-label-sm py-3 rounded-lg uppercase tracking-widest mt-4">Save Ward Room</button>
+            </form>
+        </div>
+
+        <!-- Reservation Modal -->
+        <div class="relative w-full max-w-lg bg-surface rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden hidden" id="reservation-modal">
+            <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+                <h3 class="font-headline-md text-on-surface">New Appointment</h3>
+                <button class="p-1 hover:bg-surface-container-high rounded" data-modal="reservation-modal">✕</button>
+            </div>
+            <form id="reservation-form" class="p-6 space-y-4">
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Select Patient</label>
+                    <select name="guestID" id="res-guest-select" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all"></select>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Select Doctor</label>
+                    <select name="roomID" id="res-room-select" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all"></select>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="font-label-sm text-on-surface-variant">Reason for Visit</label>
+                    <input type="text" name="noOfGuests" required placeholder="e.g. Fever, Checkup" class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-on-surface-variant">Appt Date</label>
+                        <input type="date" name="checkInDate" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                    </div>
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-on-surface-variant">Time Slot</label>
+                        <input type="text" name="checkOutDate" placeholder="10:00 AM" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary font-label-sm py-3 rounded-lg uppercase tracking-widest mt-4">Create Appointment</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Adjust modal display for Tailwind
+        const modalOverlay = document.getElementById('modal-overlay');
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'style') {
+                    if (modalOverlay.style.display === 'flex') {
+                        modalOverlay.classList.remove('hidden');
+                    } else if (modalOverlay.style.display === 'none') {
+                        modalOverlay.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        observer.observe(modalOverlay, { attributes: true });
+    </script>
+</body>
+</html>
+

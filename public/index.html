@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Sign In - LuxeCare Hospital</title>
+    <meta name="description" content="Sign in to LuxeCare Hospital to manage your healthcare and appointments."/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#111c2c",
+                        "primary-light": "#1e2f47",
+                        "accent": "#b89b5e",
+                        "accent-light": "#d4b97a",
+                        "surface": "#fafafa",
+                        "surface-card": "#ffffff",
+                        "on-surface": "#111c2c",
+                        "on-surface-variant": "#5a6472",
+                        "outline-variant": "#e2e6ed",
+                        "error": "#ba1a1a",
+                    },
+                    fontFamily: {
+                        "serif": ["Noto Serif", "serif"],
+                        "sans": ["Manrope", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .input-field {
+            width: 100%;
+            background: #f4f6f9;
+            border: 1.5px solid #e2e6ed;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-family: 'Manrope', sans-serif;
+            color: #111c2c;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: #111c2c;
+            box-shadow: 0 0 0 3px rgba(17,28,44,0.08);
+            background: #fff;
+        }
+        .btn-primary {
+            width: 100%;
+            background: #111c2c;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 14px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover { background: #1e2f47; }
+        .btn-primary:active { transform: scale(0.99); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        .fade-up {
+            animation: fadeUp 0.5s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen">
+    <div class="flex min-h-screen">
+
+        <!-- Left Panel: Hero Image -->
+        <div class="hidden lg:flex lg:w-1/2 xl:w-3/5 relative hero-bg flex-col justify-between p-12 overflow-hidden">
+            <!-- Gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/80 via-primary/50 to-transparent"></div>
+
+            <!-- Logo -->
+            <div class="relative z-10 flex items-center gap-3">
+                <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center font-bold text-primary text-lg shadow-lg">H</div>
+                <span class="text-white font-bold text-xl tracking-widest uppercase">LuxeCare Hospital</span>
+            </div>
+
+            <!-- Hero text -->
+            <div class="relative z-10">
+                <p class="text-accent font-sans font-semibold text-sm uppercase tracking-[0.2em] mb-4">Quality Healthcare Management</p>
+                <h1 class="font-serif text-white text-5xl xl:text-6xl leading-tight mb-6">
+                    Where Compassion<br/>Meets Excellence
+                </h1>
+                <p class="text-white/70 font-sans text-lg max-w-md leading-relaxed">
+                    Manage medical departments or book your next specialist appointment — all in one place.
+                </p>
+
+                <!-- Feature bullets -->
+                <div class="mt-10 flex flex-col gap-3">
+                    <div class="flex items-center gap-3 text-white/80 font-sans text-sm">
+                        <span class="material-symbols-outlined text-accent text-[18px]">check_circle</span>
+                        Seamless appointment booking
+                    </div>
+                    <div class="flex items-center gap-3 text-white/80 font-sans text-sm">
+                        <span class="material-symbols-outlined text-accent text-[18px]">check_circle</span>
+                        Real-time doctor availability
+                    </div>
+                    <div class="flex items-center gap-3 text-white/80 font-sans text-sm">
+                        <span class="material-symbols-outlined text-accent text-[18px]">check_circle</span>
+                        Full hospital admin portal
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom attribution -->
+            <div class="relative z-10 text-white/40 text-xs font-sans">
+                © 2026 LuxeCare International Hospital. All rights reserved.
+            </div>
+        </div>
+
+        <!-- Right Panel: Form -->
+        <div class="w-full lg:w-1/2 xl:w-2/5 flex flex-col justify-center items-center px-6 py-12 sm:px-12">
+
+            <!-- Mobile logo -->
+            <div class="lg:hidden flex items-center gap-3 mb-10">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center font-bold text-white text-lg">H</div>
+                <span class="text-primary font-bold text-xl tracking-widest uppercase">LuxeCare Hospital</span>
+            </div>
+
+            <div class="w-full max-w-[400px] fade-up">
+                <h2 class="font-serif text-on-surface text-3xl font-bold mb-2">Welcome back</h2>
+                <p class="text-on-surface-variant text-sm mb-8">Sign in to access your dashboard</p>
+
+                <!-- Error message -->
+                <div id="error-message" class="hidden flex items-center gap-2 bg-red-50 border border-red-200 text-error rounded-xl px-4 py-3 text-sm font-medium mb-6">
+                    <span class="material-symbols-outlined text-[18px]">error</span>
+                    <span id="error-text">Invalid credentials.</span>
+                </div>
+
+                <form id="login-form" class="space-y-5">
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Email Address</label>
+                        <input type="email" name="email" id="email" required
+                            placeholder="admin@care.com"
+                            class="input-field"/>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Password</label>
+                        <div class="relative">
+                            <input type="password" name="password" id="password" required
+                                placeholder="Enter your password"
+                                class="input-field pr-12"/>
+                            <button type="button" id="toggle-pw"
+                                class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface transition-colors">
+                                <span class="material-symbols-outlined text-[20px]" id="pw-icon">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="btn-primary">
+                            Sign In
+                        </button>
+                    </div>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-outline-variant text-center text-sm text-on-surface-variant">
+                    Don't have an account?
+                    <a href="register.html" class="text-primary font-bold hover:text-accent transition-colors ml-1">Create one</a>
+                </div>
+
+                <!-- Demo credentials hint -->
+                <div class="mt-6 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 space-y-1">
+                    <p class="font-bold flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]">info</span> Demo Credentials</p>
+                    <p><span class="font-semibold">Admin:</span> admin@care.com / admin</p>
+                    <p><span class="font-semibold">Patient:</span> patient@care.com / patient</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Password visibility toggle
+        document.getElementById('toggle-pw').addEventListener('click', () => {
+            const pw = document.getElementById('password');
+            const icon = document.getElementById('pw-icon');
+            if (pw.type === 'password') {
+                pw.type = 'text';
+                icon.textContent = 'visibility_off';
+            } else {
+                pw.type = 'password';
+                icon.textContent = 'visibility';
+            }
+        });
+
+        // Show error with text update
+        function showError(msg) {
+            const box = document.getElementById('error-message');
+            document.getElementById('error-text').innerText = msg;
+            box.classList.remove('hidden');
+        }
+    </script>
+    <script src="login.js"></script>
+</body>
+</html>

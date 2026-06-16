@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Create Account - LuxeCare Hospital</title>
+    <meta name="description" content="Create a LuxeCare Hospital account to start managing your healthcare."/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@400,0&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#111c2c",
+                        "primary-light": "#1e2f47",
+                        "accent": "#b89b5e",
+                        "accent-light": "#d4b97a",
+                        "surface": "#fafafa",
+                        "on-surface": "#111c2c",
+                        "on-surface-variant": "#5a6472",
+                        "outline-variant": "#e2e6ed",
+                        "error": "#ba1a1a",
+                    },
+                    fontFamily: {
+                        "serif": ["Noto Serif", "serif"],
+                        "sans": ["Manrope", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1590381105924-c72589b9ef3f?w=1400&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .input-field {
+            width: 100%;
+            background: #f4f6f9;
+            border: 1.5px solid #e2e6ed;
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-family: 'Manrope', sans-serif;
+            color: #111c2c;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .input-field:focus {
+            border-color: #111c2c;
+            box-shadow: 0 0 0 3px rgba(17,28,44,0.08);
+            background: #fff;
+        }
+        .btn-primary {
+            width: 100%;
+            background: #111c2c;
+            color: #fff;
+            font-family: 'Manrope', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 14px 24px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+        .btn-primary:hover { background: #1e2f47; }
+        .btn-primary:active { transform: scale(0.99); }
+        .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+        .fade-up {
+            animation: fadeUp 0.5s ease both;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface min-h-screen">
+    <div class="flex min-h-screen">
+
+        <!-- Left Panel: Hero Image -->
+        <div class="hidden lg:flex lg:w-1/2 xl:w-2/5 relative hero-bg flex-col justify-between p-12 overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-br from-primary/85 via-primary/60 to-transparent"></div>
+
+            <!-- Logo -->
+            <div class="relative z-10 flex items-center gap-3">
+                <div class="w-10 h-10 bg-accent rounded-lg flex items-center justify-center font-bold text-primary text-lg shadow-lg">H</div>
+                <span class="text-white font-bold text-xl tracking-widest uppercase">LuxeCare Hospital</span>
+            </div>
+
+            <!-- Hero text -->
+            <div class="relative z-10">
+                <p class="text-accent font-sans font-semibold text-sm uppercase tracking-[0.2em] mb-4">Quality Healthcare</p>
+                <h1 class="font-serif text-white text-4xl xl:text-5xl leading-tight mb-6">
+                    Better Health<br/>Starts Here
+                </h1>
+                <p class="text-white/70 font-sans text-base max-sm leading-relaxed">
+                    Create your free account to access specialist doctors and manage your medical appointments.
+                </p>
+                <div class="mt-10 flex flex-col gap-3">
+                    <div class="flex items-center gap-3 text-white/80 font-sans text-sm">
+                        <span class="material-symbols-outlined text-accent text-[18px]">medical_services</span>
+                        Access specialized departments
+                    </div>
+                    <div class="flex items-center gap-3 text-white/80 font-sans text-sm">
+                        <span class="material-symbols-outlined text-accent text-[18px]">prescriptions</span>
+                        Manage treatments & prescriptions
+                    </div>
+                    <div class="flex items-center gap-3 text-white/80 font-sans text-sm">
+                        <span class="material-symbols-outlined text-accent text-[18px]">event_available</span>
+                        Instant appointment booking
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative z-10 text-white/40 text-xs font-sans">
+                © 2024 LuxeCare International Hospital. All rights reserved.
+            </div>
+        </div>
+
+        <!-- Right Panel: Form -->
+        <div class="w-full lg:w-1/2 xl:w-3/5 flex flex-col justify-center items-center px-6 py-12 sm:px-12 overflow-y-auto">
+
+            <!-- Mobile logo -->
+            <div class="lg:hidden flex items-center gap-3 mb-10">
+                <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center font-bold text-white text-lg">H</div>
+                <span class="text-primary font-bold text-xl tracking-widest uppercase">LuxeCare Hospital</span>
+            </div>
+
+            <div class="w-full max-w-[480px] fade-up">
+                <h2 class="font-serif text-on-surface text-3xl font-bold mb-2">Create Patient Account</h2>
+                <p class="text-on-surface-variant text-sm mb-8">Register to book appointments and track your health</p>
+
+                <!-- Messages -->
+                <div id="error-message" class="hidden items-center gap-2 bg-red-50 border border-red-200 text-error rounded-xl px-4 py-3 text-sm font-medium mb-6">
+                    <span class="material-symbols-outlined text-[18px]">error</span>
+                    <span id="error-text">Registration failed.</span>
+                </div>
+                <div id="success-message" class="hidden items-center gap-2 bg-green-50 border border-green-200 text-green-700 rounded-xl px-4 py-3 text-sm font-medium mb-6">
+                    <span class="material-symbols-outlined text-[18px]">check_circle</span>
+                    Account created! Redirecting to login...
+                </div>
+
+                <form id="register-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Full Name</label>
+                            <input type="text" name="name" required placeholder="John Doe" class="input-field"/>
+                        </div>
+                        <div class="sm:col-span-2 space-y-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Email Address</label>
+                            <input type="email" name="email" required placeholder="john@example.com" class="input-field"/>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Phone Number</label>
+                            <input type="text" name="phone" required placeholder="123-456-7890" class="input-field"/>
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant">Password</label>
+                            <input type="password" name="password" required placeholder="Create a password" class="input-field"/>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <button type="submit" class="btn-primary">Create Account</button>
+                    </div>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-outline-variant text-center text-sm text-on-surface-variant">
+                    Already have an account?
+                    <a href="index.html" class="text-primary font-bold hover:text-accent transition-colors ml-1">Sign in</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Show helpers used by register.js
+        function showElement(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function hideElement(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+    </script>
+    <script src="register.js"></script>
+</body>
+</html>

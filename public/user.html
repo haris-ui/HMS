@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LuxeCare - World Class Healthcare</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&amp;family=Noto+Serif:wght@600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b9c7e4",
+                        "on-surface": "#111c2c",
+                        "surface": "#f9f9ff",
+                        "tertiary-container": "#191c1d",
+                        "secondary": "#775a19",
+                        "on-secondary-container": "#785a1a",
+                        "on-primary-fixed": "#0d1c32",
+                        "on-secondary-fixed": "#261900",
+                        "surface-container-highest": "#d8e3fa",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "background": "#f9f9ff",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-fixed-dim": "#c5c7c8",
+                        "tertiary": "#000000",
+                        "outline": "#75777e",
+                        "error": "#ba1a1a",
+                        "on-tertiary-container": "#828485",
+                        "surface-container-high": "#dee8ff",
+                        "on-tertiary-fixed": "#191c1d",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "primary": "#000000",
+                        "inverse-primary": "#b9c7e4",
+                        "surface-tint": "#515f78",
+                        "inverse-surface": "#263142",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#fed488",
+                        "secondary-fixed-dim": "#e9c176",
+                        "on-surface-variant": "#44474d",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#e1e3e4",
+                        "surface-dim": "#cfdaf1",
+                        "on-primary-fixed-variant": "#39475f",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary-fixed": "#d6e3ff",
+                        "on-tertiary-fixed-variant": "#454748",
+                        "on-background": "#111c2c",
+                        "secondary-fixed": "#ffdea5",
+                        "primary-container": "#0d1c32",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c5c6cd",
+                        "on-primary-container": "#76849f",
+                        "surface-container": "#e7eeff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-variant": "#d8e3fa"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "container-max": "1280px",
+                        "section-gap": "80px",
+                        "stack-md": "16px",
+                        "margin-desktop": "64px",
+                        "gutter": "24px",
+                        "stack-sm": "8px",
+                        "stack-lg": "32px",
+                        "margin-mobile": "16px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "display-xl": ["Noto Serif"],
+                        "body-md": ["Manrope"],
+                        "body-lg": ["Manrope"],
+                        "headline-lg": ["Noto Serif"],
+                        "label-sm": ["Manrope"],
+                        "headline-md": ["Noto Serif"]
+                    },
+                    "fontSize": {
+                        "display-xl": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "label-sm": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: theme('colors.background'); color: theme('colors.on-background'); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+    <!-- TopNavBar -->
+    <header class="fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-white/90 backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-200">
+        <div class="flex items-center gap-8">
+            <span class="text-xl font-bold tracking-widest uppercase text-on-surface">LuxeCare</span>
+            <nav class="hidden md:flex gap-6">
+                <a class="text-on-surface border-b-2 border-primary pb-1 font-label-sm text-label-sm hover:opacity-80 transition-opacity duration-200" href="#">Departments</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-sm text-label-sm" href="#">Our Doctors</a>
+                <a class="text-on-surface-variant hover:text-on-surface transition-colors font-label-sm text-label-sm" href="#">Pharmacy</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-4">
+            <span class="hidden sm:inline-block font-label-sm text-label-sm text-on-surface-variant" id="user-display">Welcome, User</span>
+            <button class="hover:bg-surface-container-high p-2 rounded-full transition-all duration-200 flex items-center justify-center text-on-surface-variant" id="logout-btn" title="Logout">
+                <span class="material-symbols-outlined">logout</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-20">
+        <!-- Hero Section -->
+        <section class="relative h-[400px] flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 z-0">
+                <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=1400&q=80');"></div>
+                <div class="absolute inset-0 bg-black/40"></div>
+            </div>
+            <div class="relative z-10 w-full max-w-container-max mx-auto px-8 text-center">
+                <h1 class="font-display-xl text-display-xl text-white mb-4 drop-shadow-lg">World Class Healthcare</h1>
+                <p class="font-body-lg text-body-lg text-white/90 mb-0 max-w-2xl mx-auto drop-shadow-md">Select a specialist and book your appointment today.</p>
+            </div>
+        </section>
+
+        <!-- Properties Grid Section -->
+        <section class="max-w-container-max mx-auto px-8 py-16">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Specialized Doctors</h2>
+                    <p class="font-body-md text-on-surface-variant">Exceptional care handpicked for your wellbeing.</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter" id="rooms-grid">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="fixed inset-0 z-[100] hidden items-center justify-center p-4 sm:p-6" id="modal-overlay">
+        <div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm" id="modal-backdrop"></div>
+        <div class="relative w-full max-w-lg bg-surface rounded-xl shadow-2xl border border-outline-variant/30 overflow-hidden animate-in zoom-in-95 duration-300" id="booking-modal">
+            <div class="p-6 border-b border-outline-variant/30 flex justify-between items-center bg-surface-bright">
+                <h3 class="font-headline-md text-on-surface">Book New Appointment</h3>
+                <button class="text-on-surface-variant hover:text-on-surface transition-colors p-1" data-modal="booking-modal">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="booking-form" class="p-6">
+                <!-- Progress Indicator -->
+                <div class="flex items-center justify-between mb-8 px-2">
+                    <div class="flex flex-col items-center gap-2 group cursor-pointer" onclick="goToStep(1)">
+                        <div id="step-1-indicator" class="w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold transition-all duration-300 shadow-lg">1</div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-primary">Details</span>
+                    </div>
+                    <div class="flex-grow h-0.5 bg-outline-variant/30 mx-4 -mt-6">
+                        <div id="progress-bar" class="h-full bg-primary transition-all duration-500 w-0"></div>
+                    </div>
+                    <div class="flex flex-col items-center gap-2 group cursor-not-allowed" id="step-2-trigger">
+                        <div id="step-2-indicator" class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center font-bold transition-all duration-300">2</div>
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Payment</span>
+                    </div>
+                </div>
+
+                <input type="hidden" name="roomID" id="book-room-id">
+                <input type="hidden" name="guestID" id="book-guest-id">
+                
+                <!-- Step 1: Appointment Details -->
+                <div id="form-step-1" class="space-y-5 animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-on-surface-variant">Reason for Appointment</label>
+                        <input type="text" name="noOfGuests" required placeholder="e.g. Regular Checkup, Fever" class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-1.5">
+                            <label class="font-label-sm text-label-sm text-on-surface-variant">Date</label>
+                            <input type="date" name="checkInDate" id="book-checkin" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                        </div>
+                        <div class="space-y-1.5">
+                            <label class="font-label-sm text-label-sm text-on-surface-variant">Preferred Time</label>
+                            <input type="text" name="checkOutDate" id="book-checkout" placeholder="10:00 AM" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                        </div>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="button" onclick="nextStep()" class="w-full bg-primary text-on-primary font-label-sm text-label-sm px-8 py-4 rounded-lg hover:opacity-90 transition-all shadow-md flex items-center justify-center gap-2 group">
+                            Next: Payment & Medicines
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Payment & Medicines -->
+                <div id="form-step-2" class="space-y-5 hidden animate-in fade-in slide-in-from-right-4 duration-500">
+                    <div class="space-y-2">
+                        <label class="font-label-sm text-label-sm text-on-surface-variant">Prescribed Medicines (Optional)</label>
+                        <div id="services-container" class="space-y-2 bg-surface-container-low p-4 rounded-lg border border-outline-variant/30 max-h-[160px] overflow-y-auto custom-scrollbar">
+                            <span class="text-on-surface-variant text-sm italic">Loading medicines...</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="font-label-sm text-label-sm text-on-surface-variant">Payment Method</label>
+                        <select name="paymentMethod" required class="w-full bg-surface-container-low border-outline-variant rounded-lg px-4 py-2.5 focus:ring-primary focus:border-primary font-body-md transition-all">
+                            <option value="Credit Card">Credit Card</option>
+                            <option value="Cash">Cash</option>
+                            <option value="PayPal">PayPal</option>
+                        </select>
+                    </div>
+
+                    <div class="bg-primary-container/10 p-4 rounded-lg border border-primary-container/20 mt-6">
+                        <div class="flex justify-between items-center">
+                            <span class="font-label-sm text-on-surface-variant">Total Amount</span>
+                            <span id="total-amount-display" class="font-headline-md text-primary">Rs. 0</span>
+                        </div>
+                    </div>
+                    
+                    <input type="hidden" name="amount" id="book-total-amount" value="0">
+                    
+                    <div class="grid grid-cols-2 gap-4 pt-4">
+                        <button type="button" onclick="prevStep()" class="bg-surface-container-high text-on-surface font-label-sm text-label-sm px-6 py-4 rounded-lg hover:bg-surface-container-highest transition-all flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">arrow_back</span>
+                            Back
+                        </button>
+                        <button type="submit" class="bg-primary text-on-primary font-label-sm text-label-sm px-8 py-4 rounded-lg hover:opacity-90 transition-opacity shadow-md">
+                            Confirm Appt
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/30 py-12 px-8 mt-16">
+        <div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-4">
+                <span class="text-sm font-bold text-on-surface tracking-widest uppercase">LuxeCare Hospital</span>
+                <span class="text-on-surface-variant text-xs uppercase tracking-widest">© 2026 LuxeCare International. All rights reserved.</span>
+            </div>
+            <nav class="flex gap-6">
+                <a class="text-on-surface-variant hover:text-on-surface text-xs uppercase tracking-widest transition-opacity" href="#">Privacy</a>
+                <a class="text-on-surface-variant hover:text-on-surface text-xs uppercase tracking-widest transition-opacity" href="#">Terms</a>
+                <a class="text-on-surface-variant hover:text-on-surface text-xs uppercase tracking-widest transition-opacity" href="#">Contact</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="user.js"></script>
+    <script>
+        // Fix for modal display since we changed classes
+        const modalOverlay = document.getElementById('modal-overlay');
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((mutation) => {
+                if (mutation.attributeName === 'style') {
+                    if (modalOverlay.style.display === 'flex') {
+                        modalOverlay.classList.remove('hidden');
+                        modalOverlay.classList.add('flex');
+                    } else if (modalOverlay.style.display === 'none') {
+                        modalOverlay.classList.remove('flex');
+                        modalOverlay.classList.add('hidden');
+                    }
+                }
+            });
+        });
+        observer.observe(modalOverlay, { attributes: true });
+    </script>
+</body>
+</html>
+
